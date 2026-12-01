@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Us — En construcción</title>
+  <style>
+    body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
+    .box { text-align: center; border: 1px solid #30363d; padding: 2rem; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>For Us</h1>
+    <p>Sistema inicializado. Esperando credenciales...</p>
+  </div>
+</body>
+</html>
