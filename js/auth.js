@@ -18,19 +18,19 @@ function validarClave(claveNormalizada, codigos) {
 
 const USUARIOS = {
   fernan: {
-    codigos: [118, 97, 109, 111, 115, 32, 97, 32, 99, 111, 109, 101, 114, 32, 112, 111, 108, 108, 105, 116, 111, 32, 97, 32, 108, 97, 32, 98, 114, 97, 115, 97],
+    codigos: [49, 50, 51, 52, 53, 54, 55, 56, 57],
     ruta: "perfiles/fernan.html"
   },
   daisy: {
-    codigos: [108, 101, 32, 100, 101, 98, 101, 115, 32, 116, 117, 115, 32, 100, 111, 110, 101, 115, 32, 97, 108, 32, 109, 117, 110, 100, 111],
+    codigos: [49, 50, 51, 52, 53, 54, 55, 56, 57],
     ruta: "perfiles/daisy.html"
   },
   lucia: {
-    codigos: [],
+    codigos: [49, 50, 51, 52, 53, 54, 55, 56, 57],
     ruta: "perfiles/lucia.html"
   },
   gael: {
-    codigos: [],
+    codigos: [49, 50, 51, 52, 53, 54, 55, 56, 57],
     ruta: "perfiles/gael.html"
   },
   angie: {
