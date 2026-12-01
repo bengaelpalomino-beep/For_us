@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Gael</title>
+  <link rel="stylesheet" href="../css/perfil.css">
+  <script src="../js/guard.js"></script>
+  <script>verificarAcceso("gael");</script>
+</head>
+<body>
+  <main class="contenedor">
+    <div id="bloque-espera">
+      <span class="etiqueta">22 de Enero</span>
+      <h1>Hola, Gael</h1>
+      <p class="descripcion">Esta cápsula se abrirá automáticamente el día de tu cumpleaños.</p>
+
+      <div class="reloj-grid">
+        <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
+        <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
+        <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
+        <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
+      </div>
+
+      <div class="aviso-bloqueo">🔒 Contenido reservado hasta que el contador llegue a cero.</div>
+    </div>
+
+    <div id="bloque-sorpresa">
+      <span class="etiqueta">¡Feliz Cumpleaños!</span>
+      <h1>Para Gael Benjamin</h1>
+      <p class="descripcion">Aquí irá tu sorpresa personalizada en la Fase 4.</p>
+    </div>
+
+    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+  </main>
+
+  <script src="../js/countdown.js"></script>
+  <script>iniciarCuentaRegresiva(1, 22);</script>
+</body>
+</html>
