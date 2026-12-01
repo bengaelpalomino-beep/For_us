@@ -3,16 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For Us — En construcción</title>
-  <style>
-    body { background: #0d1117; color: #e6edf3; font-family: system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
-    .box { text-align: center; border: 1px solid #30363d; padding: 2rem; border-radius: 12px; }
-  </style>
+  <title>For Us — Acceso</title>
+  <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
-  <div class="box">
+  <main class="login-card" id="loginCard">
+    <div class="badge">ACCESO PRIVADO</div>
     <h1>For Us</h1>
-    <p>Sistema inicializado. Esperando credenciales...</p>
-  </div>
+    <p class="subtitle">Ingresa tu primer nombre y tu clave secreta.</p>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="input-group">
+        <label for="nombre">Primer nombre</label>
+        <input type="text" id="nombre" placeholder="Ej. Fernan" required>
+      </div>
+
+      <div class="input-group">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" placeholder="Tu frase o código secreto" required>
+      </div>
+
+      <p id="mensajeError" class="error-msg" aria-live="polite"></p>
+
+      <button type="submit" id="btnEntrar">Desbloquear</button>
+    </form>
+  </main>
+
+  <script src="js/auth.js"></script>
 </body>
 </html>
