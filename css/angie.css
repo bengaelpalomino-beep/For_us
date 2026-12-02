@@ -1,0 +1,690 @@
+:root {
+  --bg: #0c0e12;
+  --panel: #14171f;
+  --panel-soft: #1b202b;
+  --border: #262c3a;
+  --text: #eef1f6;
+  --muted: #9aa3b2;
+  --accent: #7dd3fc;
+  --spotify: #1db954;
+  --warm: #e2b887;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Distribución principal de 3 columnas (igual a tu boceto) */
+.layout {
+  display: grid;
+  grid-template-columns: 290px 1fr 270px;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 1.25rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ================= PANEL IZQUIERDO: MÚSICA ================= */
+.panel-musica {
+  background: #121212;
+  border: 1px solid #242424;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 2.5rem);
+  position: sticky;
+  top: 1.25rem;
+}
+
+.musica-header {
+  padding: 1.1rem 1rem 0.75rem;
+  border-bottom: 1px solid #222;
+}
+
+.musica-header h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.musica-header span.tag {
+  font-size: 0.68rem;
+  color: var(--spotify);
+  background: rgba(29, 185, 84, 0.12);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.buscador-musica {
+  width: 100%;
+  background: #1f1f1f;
+  border: 1px solid #2e2e2e;
+  border-radius: 999px;
+  color: var(--text);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.buscador-musica:focus {
+  border-color: var(--spotify);
+}
+
+.lista-canciones {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.5rem;
+}
+
+.cancion-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cancion-item:hover {
+  background: #1f1f1f;
+}
+
+.cancion-item.activa {
+  background: #252525;
+}
+
+.cancion-item.activa .cancion-titulo {
+  color: var(--spotify);
+}
+
+.cancion-cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #273043, #1b2230);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cancion-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cancion-info {
+  min-width: 0;
+}
+
+.cancion-titulo {
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cancion-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Reproductor inferior */
+.reproductor-barra {
+  background: #181818;
+  border-top: 1px solid #282828;
+  padding: 0.9rem 1rem;
+}
+
+.ahora-suena {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ahora-estado {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.progreso-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.barra-progreso {
+  flex: 1;
+  height: 5px;
+  background: #333;
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.barra-progreso-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--spotify);
+  border-radius: 999px;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-ctrl {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.35rem;
+  opacity: 0.85;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.btn-ctrl:hover {
+  opacity: 1;
+}
+
+.btn-play {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  opacity: 1;
+}
+
+.btn-play:hover {
+  transform: scale(1.06);
+}
+
+/* ================= PANEL CENTRAL ================= */
+.panel-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.5rem;
+  gap: 1.75rem;
+}
+
+.centro-superior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.circulo-principal {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #263042, #151922);
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.circulo-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circulo-fallback {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--warm);
+  letter-spacing: 0.04em;
+}
+
+.saludo-sutil {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+  max-width: 420px;
+}
+
+/* Contador */
+.contador-caja {
+  width: 100%;
+  max-width: 440px;
+}
+
+.contador-titulo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.reloj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.tiempo-caja {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem 0.35rem;
+}
+
+.tiempo-caja span {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tiempo-caja small {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+#bloque-sorpresa {
+  display: none;
+  background: linear-gradient(135deg, rgba(226, 184, 135, 0.14), rgba(125, 211, 252, 0.08));
+  border: 1px solid rgba(226, 184, 135, 0.35);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+#bloque-sorpresa h3 {
+  color: var(--warm);
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+}
+
+#bloque-sorpresa p {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* 4 Slots asimétricos (igual al boceto) */
+.bento-slots {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.9rem;
+}
+
+.slot-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.35rem 1.25rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 105px;
+  transition: transform 0.18s, border-color 0.2s, background 0.2s;
+}
+
+.slot-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--panel-soft);
+}
+
+.slot-1 { grid-column: span 7; }
+.slot-2 { grid-column: span 5; }
+.slot-3 { grid-column: span 5; }
+.slot-4 { grid-column: span 7; }
+
+.slot-icono {
+  font-size: 1.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.slot-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.slot-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.pie-centro {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-salir {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-salir:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* ================= PANEL DERECHO: COSAS PARA AYUDARTE ================= */
+.panel-ayuda {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: calc(100vh - 2.5rem);
+  position: sticky;
+  top: 1.25rem;
+  overflow-y: auto;
+}
+
+.ayuda-header h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.ayuda-header p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.ayuda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.ayuda-card {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem 0.95rem;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.ayuda-card:hover {
+  transform: translateX(-2px);
+  border-color: var(--warm);
+}
+
+.ayuda-card strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 0.2rem;
+}
+
+.ayuda-card span {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.35;
+  display: block;
+}
+
+.nota-constante {
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+  line-height: 1.45;
+}
+
+/* ================= MODALES INTERACTIVOS ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  padding: 1.25rem;
+  z-index: 50;
+}
+
+.modal-overlay.abierto {
+  display: grid;
+}
+
+.modal-caja {
+  width: 100%;
+  max-width: 500px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.6rem;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.modal-cerrar:hover {
+  color: var(--text);
+}
+
+.modal-titulo {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+  padding-right: 2rem;
+}
+
+.modal-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.modal-cuerpo {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Componentes dentro de modales */
+.btn-primario {
+  background: var(--accent);
+  color: #0b1120;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.btn-secundario {
+  background: var(--panel-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  margin-top: 0.8rem;
+}
+
+.tarjeta-frase {
+  background: var(--panel-soft);
+  border-left: 3px solid var(--warm);
+  padding: 1.1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Respiración guiada */
+.respira-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.respira-circulo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.35), rgba(125, 211, 252, 0.08));
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 4s ease-in-out;
+  margin: 1rem 0 1.2rem;
+}
+
+.respira-circulo.inhalar {
+  transform: scale(1.32);
+}
+
+/* Minijuego Memoria */
+.memoria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+
+.carta-mem {
+  aspect-ratio: 1;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1.45rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.carta-mem.volteada,
+.carta-mem.resuelta {
+  background: #222b3d;
+  border-color: var(--accent);
+}
+
+.lista-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.item-caja {
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+}
+
+/* ================= ADAPTACIÓN A CELULAR ================= */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .panel-musica,
+  .panel-ayuda {
+    position: static;
+    max-height: none;
+  }
+
+  .panel-centro {
+    order: 1;
+  }
+
+  .panel-ayuda {
+    order: 2;
+  }
+
+  .panel-musica {
+    order: 3;
+  }
+
+  .slot-1, .slot-2, .slot-3, .slot-4 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 480px) {
+  .slot-1, .slot-2, .slot-3, .slot-4 {
+    grid-column: span 12;
+  }
+}
