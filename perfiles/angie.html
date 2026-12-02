@@ -4,37 +4,155 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Para Angie</title>
-  <link rel="stylesheet" href="../css/perfil.css">
+  <link rel="stylesheet" href="../css/angie.css">
   <script src="../js/guard.js"></script>
   <script>verificarAcceso("angie");</script>
 </head>
 <body>
-  <main class="contenedor">
-    <div id="bloque-espera">
-      <span class="etiqueta">16 de Octubre</span>
-      <h1>Hola, Angie</h1>
-      <p class="descripcion">Esta cápsula se abrirá automáticamente el día de tu cumpleaños.</p>
-
-      <div class="reloj-grid">
-        <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
-        <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
-        <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
-        <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
+  <div class="layout">
+    <!-- IZQUIERDA: Reproductor estilo Spotify -->
+    <aside class="panel-musica">
+      <div class="musica-header">
+        <h2>Tu Biblioteca <span class="tag">Audio</span></h2>
+        <input type="text" id="buscadorMusica" class="buscador-musica" placeholder="Buscar canción...">
       </div>
 
-      <div class="aviso-bloqueo">🔒 Contenido reservado hasta que el contador llegue a cero.</div>
-    </div>
+      <ul class="lista-canciones" id="listaCanciones"></ul>
 
-    <div id="bloque-sorpresa">
-      <span class="etiqueta">¡Feliz Cumpleaños!</span>
-      <h1>Para Angie Gimena</h1>
-      <p class="descripcion">Aquí irá tu sorpresa personalizada en la Fase 4.</p>
-    </div>
+      <div class="reproductor-barra">
+        <div class="ahora-suena" id="ahoraTitulo">Selecciona una canción</div>
+        <div class="ahora-estado" id="ahoraEstado">Listo para reproducir</div>
 
-    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
-  </main>
+        <div class="progreso-wrap">
+          <span id="tiempoActual">0:00</span>
+          <div class="barra-progreso" id="barraProgreso">
+            <div class="barra-progreso-fill" id="barraFill"></div>
+          </div>
+          <span id="tiempoTotal">0:00</span>
+        </div>
+
+        <div class="controles">
+          <button class="btn-ctrl" id="btnPrev" aria-label="Anterior">⏮</button>
+          <button class="btn-ctrl btn-play" id="btnPlay" aria-label="Reproducir o pausar">▶</button>
+          <button class="btn-ctrl" id="btnNext" aria-label="Siguiente">⏭</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTRO: Círculo + Contador + 4 Slots -->
+    <main class="panel-centro">
+      <section class="centro-superior">
+        <div class="circulo-principal">
+          <!-- Cuando subas una foto a assets/img/angie.jpg, reemplaza el div de abajo por:
+               <img src="../assets/img/angie.jpg" alt="Angie"> -->
+          <div class="circulo-fallback">A</div>
+        </div>
+
+        <p class="saludo-sutil">Un espacio tranquilo hecho para cuando necesites escuchar algo, distraerte o simplemente recordar que aquí estoy.</p>
+
+        <div class="contador-caja">
+          <div id="bloque-espera">
+            <p class="contador-titulo">Cuenta regresiva · 16 de Octubre</p>
+            <div class="reloj-grid">
+              <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
+              <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
+              <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
+              <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
+            </div>
+          </div>
+
+          <div id="bloque-sorpresa">
+            <h3>Feliz cumpleaños, Angie</h3>
+            <p>Hoy se desbloquea tu detalle de cumpleaños. Gracias por permitirme acompañarte un año más.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Botones asimétricos igual a tu boceto -->
+      <section class="bento-slots">
+        <button class="slot-btn slot-1" onclick="abrirSlot('fotos')">
+          <span class="slot-icono">📷</span>
+          <div>
+            <div class="slot-titulo">Fotos</div>
+            <div class="slot-desc">Recuerdos guardados</div>
+          </div>
+        </button>
+
+        <button class="slot-btn slot-2" onclick="abrirSlot('recordatorios')">
+          <span class="slot-icono">📝</span>
+          <div>
+            <div class="slot-titulo">Recordatorios</div>
+            <div class="slot-desc">Notas breves</div>
+          </div>
+        </button>
+
+        <button class="slot-btn slot-3" onclick="abrirSlot('videos')">
+          <span class="slot-icono">🎬</span>
+          <div>
+            <div class="slot-titulo">Videos</div>
+            <div class="slot-desc">Clips y momentos</div>
+          </div>
+        </button>
+
+        <button class="slot-btn slot-4" onclick="abrirSlot('slot4')">
+          <span class="slot-icono">✨</span>
+          <div>
+            <div class="slot-titulo">Por definir</div>
+            <div class="slot-desc">Cuarto espacio listo</div>
+          </div>
+        </button>
+      </section>
+
+      <div class="pie-centro">
+        <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+      </div>
+    </main>
+
+    <!-- DERECHA: Cosas para ayudarte -->
+    <aside class="panel-ayuda">
+      <div class="ayuda-header">
+        <h2>Cosas para ayudarte</h2>
+        <p>Sin prisa. Usa lo que necesites hoy.</p>
+      </div>
+
+      <div class="ayuda-lista">
+        <button class="ayuda-card" onclick="abrirAyuda('triste')">
+          <strong>Cuando te sientas triste</strong>
+          <span>Palabras tranquilas para leer sin presión.</span>
+        </button>
+
+        <button class="ayuda-card" onclick="abrirAyuda('estres')">
+          <strong>Cuando estés estresada</strong>
+          <span>Respiración guiada para bajar el ritmo.</span>
+        </button>
+
+        <button class="ayuda-card" onclick="abrirAyuda('feliz')">
+          <strong>Cuando estés feliz</strong>
+          <span>Un minijuego rápido para pasar el rato.</span>
+        </button>
+
+        <button class="ayuda-card" onclick="abrirAyuda('pausa')">
+          <strong>Cuando necesites una pausa</strong>
+          <span>Temporizador de 5 minutos para desconectar.</span>
+        </button>
+      </div>
+
+      <p class="nota-constante">No tienes que poder con todo sola. Cuando quieras hablar o distraerte un rato, aquí estoy.</p>
+    </aside>
+  </div>
+
+  <!-- Ventana modal compartida -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-caja">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">✕</button>
+      <h3 class="modal-titulo" id="modalTitulo"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div class="modal-cuerpo" id="modalCuerpo"></div>
+    </div>
+  </div>
 
   <script src="../js/countdown.js"></script>
   <script>iniciarCuentaRegresiva(10, 16);</script>
+  <script src="../js/angie.js"></script>
 </body>
 </html>
