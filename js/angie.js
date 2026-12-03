@@ -15,9 +15,9 @@ const CANCIONES = [
     icono: "🎧"
   },
   {
-    titulo: "Canción 3 (Ejemplo)",
+    titulo: "Yami Safdie, Lasso - En Otra Vida (Video Oficial)",
     subtitulo: "Especial",
-    archivo: "../assets/audio/cancion3.mp3",
+    archivo: "../assets/audio/.mp3",
     icono: "✨"
   }
 ];
