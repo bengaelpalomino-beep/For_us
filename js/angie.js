@@ -6,19 +6,19 @@ const CANCIONES = [
     titulo: "Canción 1 (Ejemplo)",
     subtitulo: "Cover / Dedicatoria",
     archivo: "../assets/audio/cancion1.mp3",
-    icono: "🎵"
+    icono: "♪"
   },
   {
     titulo: "Canción 2 (Ejemplo)",
     subtitulo: "Para escuchar tranquila",
     archivo: "../assets/audio/cancion2.mp3",
-    icono: "🎧"
+    icono: "♡"
   },
   {
-    titulo: "Yami Safdie, Lasso - En Otra Vida (Video Oficial)",
+    titulo: "Canción 3 (Ejemplo)",
     subtitulo: "Especial",
-    archivo: "../assets/audio/.mp3",
-    icono: "✨"
+    archivo: "../assets/audio/cancion3.mp3",
+    icono: "✦"
   }
 ];
 
@@ -58,7 +58,7 @@ function renderizarCanciones(filtro = "") {
     const li = document.createElement("li");
     li.className = "cancion-item" + (idx === indiceActual ? " activa" : "");
     li.innerHTML = `
-      <div class="cancion-cover">${c.icono || "🎵"}</div>
+      <div class="cancion-cover">${c.icono || "♪"}</div>
       <div class="cancion-info">
         <div class="cancion-titulo">${c.titulo}</div>
         <div class="cancion-sub">${c.subtitulo}</div>
@@ -143,7 +143,6 @@ barraEl.addEventListener("click", (e) => {
 
 buscadorEl.addEventListener("input", (e) => renderizarCanciones(e.target.value));
 
-// Inicializar lista
 renderizarCanciones();
 seleccionarCancion(0, false);
 
@@ -214,7 +213,7 @@ function abrirSlot(tipo) {
     abrirModal(
       "Espacio reservado",
       "Cuarto bloque listo para lo que decidas poner aquí.",
-      `<div class="item-caja">Puede ser un rincón de cartas, recetas/postres, metas del año o un archivo de frases.</div>`
+      `<div class="item-caja">Puede ser un rincón de cartas, postres favoritos, metas del año o un archivo de frases.</div>`
     );
   }
 }
@@ -251,7 +250,7 @@ function abrirAyuda(modo) {
       `
         <div class="respira-wrap">
           <div class="respira-circulo" id="circuloRespira">Listo</div>
-          <p id="textoRespira" style="color: var(--muted); font-size: 0.86rem;">Pulsa iniciar cuando quieras.</p>
+          <p id="textoRespira" style="color: var(--muted); font-size: 0.84rem;">Pulsa iniciar cuando quieras.</p>
           <button class="btn-primario" id="btnRespira">Iniciar respiración</button>
         </div>
       `
@@ -295,7 +294,7 @@ function abrirAyuda(modo) {
       "Un rato para despejar la mente",
       "Encuentra los 6 pares para celebrar el buen ánimo.",
       `
-        <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--muted);">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted);">
           <span id="memIntentos">Intentos: 0</span>
           <span id="memEstado">En juego</span>
         </div>
@@ -313,8 +312,8 @@ function abrirAyuda(modo) {
       "Aléjate un momento de la pantalla o cierra los ojos unos instantes.",
       `
         <div style="text-align:center; padding: 1rem 0;">
-          <div id="timerPausa" style="font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 0.6rem;">05:00</div>
-          <p id="timerMsg" style="font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem;">Cuando termine, vuelve con calma.</p>
+          <div id="timerPausa" style="font-family: var(--font-serif); font-size: 2.8rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 0.6rem; color: var(--pink-deep);">05:00</div>
+          <p id="timerMsg" style="font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem;">Cuando termine, vuelve con calma.</p>
           <button class="btn-primario" id="btnIniciarPausa">Empezar 5 min</button>
         </div>
       `
@@ -347,9 +346,9 @@ function abrirAyuda(modo) {
   }
 }
 
-// Minijuego de Memoria
+// Minijuego de Memoria (iconos suaves acordes al tema)
 function iniciarJuegoMemoria() {
-  const simbolos = ["🌿", "☕", "🌙", "⭐", "🎧", "☁️"];
+  const simbolos = ["🌸", "☕", "🎀", "🌷", "☁️", "✨"];
   const mazo = [...simbolos, ...simbolos].sort(() => Math.random() - 0.5);
   const grid = document.getElementById("memoriaGrid");
   const intentosEl = document.getElementById("memIntentos");
