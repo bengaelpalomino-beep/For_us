@@ -4,13 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Para Angie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/angie.css">
   <script src="../js/guard.js"></script>
   <script>verificarAcceso("angie");</script>
 </head>
 <body>
   <div class="layout">
-    <!-- IZQUIERDA: Reproductor estilo Spotify -->
+    <!-- IZQUIERDA: Reproductor estilo Boutique -->
     <aside class="panel-musica">
       <div class="musica-header">
         <h2>Tu Biblioteca <span class="tag">Audio</span></h2>
@@ -48,6 +51,7 @@
           <div class="circulo-fallback">A</div>
         </div>
 
+        <h1 class="titulo-caligrafia">Para ti, Angie</h1>
         <p class="saludo-sutil">Un espacio tranquilo hecho para cuando necesites escuchar algo, distraerte o simplemente recordar que aquí estoy.</p>
 
         <div class="contador-caja">
@@ -68,10 +72,10 @@
         </div>
       </section>
 
-      <!-- 4 Botones asimétricos igual a tu boceto -->
+      <!-- 4 Botones asimétricos -->
       <section class="bento-slots">
         <button class="slot-btn slot-1" onclick="abrirSlot('fotos')">
-          <span class="slot-icono">📷</span>
+          <span class="slot-icono">♡</span>
           <div>
             <div class="slot-titulo">Fotos</div>
             <div class="slot-desc">Recuerdos guardados</div>
@@ -79,7 +83,7 @@
         </button>
 
         <button class="slot-btn slot-2" onclick="abrirSlot('recordatorios')">
-          <span class="slot-icono">📝</span>
+          <span class="slot-icono">✉</span>
           <div>
             <div class="slot-titulo">Recordatorios</div>
             <div class="slot-desc">Notas breves</div>
@@ -87,7 +91,7 @@
         </button>
 
         <button class="slot-btn slot-3" onclick="abrirSlot('videos')">
-          <span class="slot-icono">🎬</span>
+          <span class="slot-icono">▷</span>
           <div>
             <div class="slot-titulo">Videos</div>
             <div class="slot-desc">Clips y momentos</div>
@@ -95,7 +99,7 @@
         </button>
 
         <button class="slot-btn slot-4" onclick="abrirSlot('slot4')">
-          <span class="slot-icono">✨</span>
+          <span class="slot-icono">✦</span>
           <div>
             <div class="slot-titulo">Por definir</div>
             <div class="slot-desc">Cuarto espacio listo</div>
@@ -104,7 +108,7 @@
       </section>
 
       <div class="pie-centro">
-        <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+        <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
       </div>
     </main>
 
