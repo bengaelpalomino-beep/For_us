@@ -3,38 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para Papá — Fernan</title>
-  <link rel="stylesheet" href="../css/perfil.css">
+  <title>HUD Stark · Para Papá (Fernan)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/fernan.css">
   <script src="../js/guard.js"></script>
   <script>verificarAcceso("fernan");</script>
 </head>
 <body>
-  <main class="contenedor">
-    <div id="bloque-espera">
-      <span class="etiqueta">22 de Enero</span>
-      <h1>Hola, Papá</h1>
-      <p class="descripcion">Esta cápsula se abrirá automáticamente el día de tu cumpleaños.</p>
-
-      <div class="reloj-grid">
-        <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
-        <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
-        <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
-        <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
-      </div>
-
-      <div class="aviso-bloqueo">🔒 Contenido reservado hasta que el contador llegue a cero.</div>
+  <!-- Barra de telemetría superior -->
+  <header class="hud-topbar">
+    <div class="sys-id">
+      <span class="led-online"></span>
+      <span>STARK_HUD // PAPA_DB v22.01</span>
     </div>
 
-    <div id="bloque-sorpresa">
-      <span class="etiqueta">¡Feliz Cumpleaños, Papá!</span>
-      <h1>Para Fernan Antonio</h1>
-      <p class="descripcion">Aquí irá tu sorpresa personalizada en la Fase 4.</p>
+    <div class="topbar-meta">
+      <span class="sql-pill">DB_STATUS: ONLINE</span>
+      <button class="btn-salir" onclick="cerrarSesion()">DESCONECTAR</button>
+    </div>
+  </header>
+
+  <!-- Sala de Control (3 columnas) -->
+  <main class="hud-grid">
+    <!-- IZQUIERDA: Expedientes + Registros -->
+    <div class="col-lateral col-izq">
+      <section class="hud-card clicable" onclick="abrirExpedientes()">
+        <div class="card-header">
+          <div>
+            <h2>Expedientes de Héroe</h2>
+            <div class="card-sub">Archivo de Fotos</div>
+          </div>
+          <span class="badge-emblema">LVL 10</span>
+        </div>
+
+        <div class="radar-preview">
+          <div class="visor-icono">🛡</div>
+          <div class="radar-datos">
+            <div>ARCHIVOS: <strong>04 LISTOS</strong></div>
+            <div>ACCESO: <strong>AUTORIZADO</strong></div>
+            <div>CLASE: <strong>FAMILIA</strong></div>
+          </div>
+        </div>
+
+        <button class="btn-hud" type="button">ABRIR EXPEDIENTES</button>
+      </section>
+
+      <section class="hud-card">
+        <div class="card-header">
+          <div>
+            <h2>Registros</h2>
+            <div class="card-sub">Banda Sonora · Audio</div>
+          </div>
+          <span class="badge-emblema">AUDIO</span>
+        </div>
+
+        <div>
+          <div class="audio-titulo" id="audioTitulo">Cargando pista...</div>
+          <div class="audio-estado" id="audioEstado">Listo</div>
+
+          <div class="eq-bars" id="eqBars"></div>
+
+          <div class="audio-progreso" id="audioProgreso">
+            <div class="audio-progreso-fill" id="audioProgresoFill"></div>
+          </div>
+
+          <div class="audio-controles">
+            <button class="btn-audio-hud" id="btnPrevHud" aria-label="Anterior">⏮</button>
+            <button class="btn-audio-hud btn-audio-play" id="btnPlayHud" aria-label="Reproducir">▶</button>
+            <button class="btn-audio-hud" id="btnNextHud" aria-label="Siguiente">⏭</button>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+    <!-- CENTRO: Reactor Arc + Cuenta Regresiva + HUD SQL -->
+    <div class="col-centro">
+      <section class="reactor-panel">
+        <div class="arc-reactor" aria-hidden="true">
+          <div class="ring ring-outer"></div>
+          <div class="ring ring-mid"></div>
+          <div class="ring ring-inner"></div>
+          <div class="reactor-core">FERNAN</div>
+        </div>
+
+        <div class="estado-reactor">Sistema en línea · 22 de Enero</div>
+        <h1 class="titulo-papa">Comandante Papá</h1>
+
+        <!-- Cuenta regresiva (controlada por js/countdown.js) -->
+        <div id="bloque-espera" style="width:100%; display:flex; justify-content:center;">
+          <div class="reloj-grid">
+            <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
+            <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
+            <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
+            <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
+          </div>
+        </div>
+
+        <div id="bloque-sorpresa">
+          <h3>⚡ ¡FELIZ CUMPLEAÑOS, PAPÁ! ⚡</h3>
+          <p>Todos los sistemas desbloqueados. Gracias por ser nuestro héroe y el mejor ejemplo. Revisa tus transmisiones y tu protocolo especial.</p>
+        </div>
+      </section>
+
+      <!-- Consola HUD SQL -->
+      <section class="hud-sql-box">
+        <div class="sql-top">
+          <span>HUD // CONSOLA SQL INTERACTIVA</span>
+          <div class="sql-dots">
+            <span style="background: var(--cyan);"></span>
+            <span style="background: var(--gold-stark);"></span>
+            <span style="background: var(--red-stark);"></span>
+          </div>
+        </div>
+
+        <div class="sql-botones">
+          <button class="btn-query activa" onclick="ejecutarQuery('perfil', this)">SELECT perfil</button>
+          <button class="btn-query" onclick="ejecutarQuery('stats', this)">SELECT atributos</button>
+          <button class="btn-query" onclick="ejecutarQuery('recompensa', this)">SELECT recompensa</button>
+        </div>
+
+        <div class="sql-salida" id="sqlSalida"></div>
+      </section>
+    </div>
+
+    <!-- DERECHA: DB de Misiones + Sistemas de Apoyo -->
+    <div class="col-lateral col-der">
+      <section class="hud-card clicable" onclick="abrirMisiones()">
+        <div class="card-header">
+          <div>
+            <h2>DB de Misiones</h2>
+            <div class="card-sub">Tabla de Recuerdos</div>
+          </div>
+          <span class="badge-emblema badge-rojo">SQL</span>
+        </div>
+
+        <table class="mini-tabla">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>MISIÓN</th>
+              <th>ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>M-01</td>
+              <td>Arquitecto</td>
+              <td class="estado-ok">OK</td>
+            </tr>
+            <tr>
+              <td>M-02</td>
+              <td>Código &amp; DB</td>
+              <td class="estado-ok">OK</td>
+            </tr>
+            <tr>
+              <td>M-03</td>
+              <td>Héroes</td>
+              <td class="estado-ok">OK</td>
+            </tr>
+            <tr>
+              <td>M-04</td>
+              <td>22 de Enero</td>
+              <td style="color:var(--gold-stark);">ACTIVA</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="btn-hud" type="button">CONSULTAR REGISTROS</button>
+      </section>
+
+      <section class="hud-card">
+        <div class="card-header">
+          <div>
+            <h2>Sistemas de Apoyo</h2>
+            <div class="card-sub">Módulos Personales</div>
+          </div>
+          <span class="badge-emblema">★</span>
+        </div>
+
+        <div class="apoyo-lista">
+          <button class="btn-modulo" onclick="abrirCartas()">
+            <strong>✉ Transmisiones (Cartas)</strong>
+            <span>Mensajes guardados de la familia.</span>
+          </button>
+
+          <button class="btn-modulo" onclick="abrirProtocoloBrasa()">
+            <strong>🍗 Protocolo Pollito a la Brasa</strong>
+            <span>Recompensa desbloqueable de cumpleaños.</span>
+          </button>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <!-- Ventana modal compartida -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-caja">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">✕</button>
+      <h3 class="modal-titulo" id="modalTitulo"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div id="modalCuerpo"></div>
+    </div>
+  </div>
 
   <script src="../js/countdown.js"></script>
   <script>iniciarCuentaRegresiva(1, 22);</script>
+  <script src="../js/fernan.js"></script>
 </body>
 </html>
