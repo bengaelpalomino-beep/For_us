@@ -3,38 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Para Daisy</title>
-  <link rel="stylesheet" href="../css/perfil.css">
+  <title>Para ti, Mamá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Dancing+Script:wght@500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/daisy.css">
   <script src="../js/guard.js"></script>
   <script>verificarAcceso("daisy");</script>
 </head>
 <body>
-  <main class="contenedor">
-    <div id="bloque-espera">
-      <span class="etiqueta">26 de Abril</span>
-      <h1>Hola, Daisy</h1>
-      <p class="descripcion">Esta cápsula se abrirá automáticamente el día de tu cumpleaños.</p>
+  <div class="canvas">
+    <!-- Detalles botánicos sutiles -->
+    <svg class="deco-hoja deco-top-right" viewBox="0 0 120 120" fill="none" stroke="#84665b" stroke-width="1.4">
+      <path d="M110 10 C75 25, 55 55, 35 105"/>
+      <path d="M72 42 C52 34, 42 42, 48 56 C60 56, 68 50, 72 42 Z"/>
+      <path d="M56 68 C74 62, 84 72, 74 84 C64 82, 58 76, 56 68 Z"/>
+    </svg>
+    <svg class="deco-hoja deco-bottom-left" viewBox="0 0 120 120" fill="none" stroke="#84665b" stroke-width="1.4">
+      <path d="M10 110 C40 85, 60 65, 85 20"/>
+      <path d="M44 78 C36 60, 48 50, 60 62 C56 72, 50 76, 44 78 Z"/>
+    </svg>
 
-      <div class="reloj-grid">
-        <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
-        <div class="tiempo-caja"><span id="horas">00</span><small>Horas</small></div>
-        <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
-        <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
+    <!-- Navegación superior -->
+    <nav class="top-bar">
+      <button class="nav-link activo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Inicio</button>
+      <button class="nav-link" onclick="abrirSobreElla()">Sobre Ella</button>
+      <button class="nav-link" onclick="abrirCartas(0)">Leer Cartas</button>
+      <button class="nav-link" onclick="cerrarSesion()">Salir</button>
+    </nav>
+
+    <!-- Encabezado con título y cuenta regresiva -->
+    <header class="hero-header">
+      <div class="titulo-bloque">
+        <div class="prefijo">Para ti,</div>
+        <h1>Mamá</h1>
+        <div class="sub-cursiva">26 de Abril · Daisy</div>
       </div>
 
-      <div class="aviso-bloqueo">🔒 Contenido reservado hasta que el contador llegue a cero.</div>
-    </div>
+      <!-- Cuenta regresiva (controlada por js/countdown.js) -->
+      <div id="bloque-espera" class="contador-pill">
+        <div class="reloj-fila">
+          <div class="unidad-tiempo"><span id="dias">00</span><small>Días</small></div>
+          <span class="sep">:</span>
+          <div class="unidad-tiempo"><span id="horas">00</span><small>Horas</small></div>
+          <span class="sep">:</span>
+          <div class="unidad-tiempo"><span id="minutos">00</span><small>Min</small></div>
+          <span class="sep">:</span>
+          <div class="unidad-tiempo"><span id="segundos">00</span><small>Seg</small></div>
+        </div>
+      </div>
 
-    <div id="bloque-sorpresa">
-      <span class="etiqueta">¡Feliz Cumpleaños!</span>
-      <h1>Para Daisy Magaly</h1>
-      <p class="descripcion">Aquí irá tu sorpresa personalizada en la Fase 4.</p>
-    </div>
+      <div id="bloque-sorpresa">
+        <h3>¡Feliz Cumpleaños, Mamá!</h3>
+        <p>Hoy celebramos tu vida. Abre tus cartas y recuerdos preparados especialmente para ti.</p>
+      </div>
+    </header>
 
-    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
-  </main>
+    <!-- Cuadrícula Bento (igual al diseño #4) -->
+    <main class="bento-grid">
+      <!-- 1. Galería de Fotos -->
+      <section class="card card-galeria card-interactiva" onclick="abrirGaleria()">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+
+        <div class="polaroids-preview">
+          <div class="polaroid-mini polaroid-1"><div class="foto-box">Amor</div></div>
+          <div class="polaroid-mini polaroid-2"><div class="foto-box">Familia</div></div>
+          <div class="polaroid-mini polaroid-3"><div class="foto-box">Hogar</div></div>
+        </div>
+
+        <div>
+          <h2>Galería de Fotos</h2>
+          <p class="sub">Nuestros instantes favoritos</p>
+        </div>
+      </section>
+
+      <!-- 2. Cartas para ti -->
+      <section class="card card-cartas">
+        <div>
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <div class="sobres-deco">✉</div>
+        </div>
+
+        <div>
+          <h2>Cartas para ti</h2>
+          <p class="sub">Mensajes llenos de amor de toda la familia</p>
+          <button class="btn-leer" onclick="abrirCartas(0)">Leer cartas</button>
+        </div>
+      </section>
+
+      <!-- 3. Tu Playlist -->
+      <section class="card card-playlist">
+        <div class="playlist-info">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <h2>Tu Playlist</h2>
+          <p class="sub">Canciones que nos recuerdan a ti</p>
+          <div class="cancion-actual" id="tituloCancionMama">Cargando...</div>
+        </div>
+
+        <div class="playlist-controles-area">
+          <div class="waveform" id="waveformMama"></div>
+          <div class="reproductor-fila">
+            <button class="btn-audio" id="btnPrevMama" aria-label="Anterior">⏮</button>
+            <button class="btn-play-main" id="btnPlayMama" aria-label="Reproducir">▶</button>
+            <button class="btn-audio" id="btnNextMama" aria-label="Siguiente">⏭</button>
+            <div class="barra-track" id="barraTrackMama">
+              <div class="barra-fill" id="barraFillMama"></div>
+            </div>
+            <span class="tiempo-audio" id="tiempoAudioMama">0:00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Nuestros Recuerdos (Timeline vertical) -->
+      <section class="card card-recuerdos">
+        <div class="recuerdos-top-icons">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+
+        <div class="timeline" id="timelineMama"></div>
+
+        <div class="timeline-corazon">♥</div>
+
+        <div>
+          <h2>Nuestros Recuerdos</h2>
+          <p class="sub">Un viaje por el tiempo juntos</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ventana modal compartida -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-caja">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">✕</button>
+      <h3 class="modal-titulo" id="modalTitulo"></h3>
+      <p class="modal-sub" id="modalSub"></p>
+      <div id="modalCuerpo"></div>
+    </div>
+  </div>
 
   <script src="../js/countdown.js"></script>
   <script>iniciarCuentaRegresiva(4, 26);</script>
+  <script src="../js/daisy.js"></script>
 </body>
 </html>
