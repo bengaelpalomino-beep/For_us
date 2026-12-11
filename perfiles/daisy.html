@@ -24,11 +24,11 @@
       <path d="M44 78 C36 60, 48 50, 60 62 C56 72, 50 76, 44 78 Z"/>
     </svg>
 
-    <!-- Navegación superior -->
+    <!-- Navegación superior con recuadros propios para Sobre Ella y Cartas -->
     <nav class="top-bar">
       <button class="nav-link activo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Inicio</button>
-      <button class="nav-link" onclick="abrirSobreElla()">Sobre Ella</button>
-      <button class="nav-link" onclick="abrirCartas(0)">Leer Cartas</button>
+      <button class="nav-box" onclick="abrirSobreElla()">♥ Sobre Ella</button>
+      <button class="nav-box" onclick="abrirCartas(2027)">✉ Cartas</button>
       <button class="nav-link" onclick="cerrarSesion()">Salir</button>
     </nav>
 
@@ -55,11 +55,11 @@
 
       <div id="bloque-sorpresa">
         <h3>¡Feliz Cumpleaños, Mamá!</h3>
-        <p>Hoy celebramos tu vida. Abre tus cartas y recuerdos preparados especialmente para ti.</p>
+        <p>Hoy celebramos tu vida. Tu carta de este año ya está desbloqueada en la sección de Cartas.</p>
       </div>
     </header>
 
-    <!-- Cuadrícula Bento (igual al diseño #4) -->
+    <!-- Cuadrícula Bento -->
     <main class="bento-grid">
       <!-- 1. Galería de Fotos -->
       <section class="card card-galeria card-interactiva" onclick="abrirGaleria()">
@@ -92,8 +92,8 @@
 
         <div>
           <h2>Cartas para ti</h2>
-          <p class="sub">Mensajes llenos de amor de toda la familia</p>
-          <button class="btn-leer" onclick="abrirCartas(0)">Leer cartas</button>
+          <p class="sub">Una carta secreta por cada cumpleaños desde 2027</p>
+          <button class="btn-leer" onclick="abrirCartas(2027)">Abrir cartas</button>
         </div>
       </section>
 
@@ -149,9 +149,9 @@
     </main>
   </div>
 
-  <!-- Ventana modal compartida -->
+  <!-- Ventana modal compartida con deslizamiento hacia arriba -->
   <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-caja">
+    <div class="modal-caja" id="modalCaja">
       <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">✕</button>
       <h3 class="modal-titulo" id="modalTitulo"></h3>
       <p class="modal-sub" id="modalSub"></p>
